@@ -6,6 +6,23 @@ import { FaGithub, FaExternalLinkAlt } from 'react-icons/fa';
 
 const projects = [
 	{
+		title: 'Ameri Design',
+		description:
+			'Company website for a custom furniture and natural stone studio (granite, marble, quartz) with 30 years of experience in the USA. Custom WordPress block theme and plugin, local SEO, blog, and a contact form with file attachments.',
+		image: '/ameridesign.png',
+		live: 'https://ameridesign.eu',
+		tags: [
+			'WordPress',
+			'Custom Block Theme',
+			'PHP',
+			'Custom Plugin',
+			'Contact Form 7',
+			'SMTP',
+			'Local SEO',
+			'Hostinger',
+		],
+	},
+	{
 		title: 'Komfort Premium',
 		description:
 			'A completely rewritten, modern, and multilingual (PL/EN) business showcase website built with Next.js 16 for extreme performance and maximum SEO optimization.',
