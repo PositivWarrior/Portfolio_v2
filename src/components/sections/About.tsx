@@ -18,6 +18,7 @@ import {
 	SiSupabase,
 	SiFirebase,
 } from 'react-icons/si';
+import { CV_PATH } from '@/lib/site';
 
 const skills = [
 	{ icon: FaReact, name: 'React' },
@@ -54,7 +55,7 @@ const itemVariants = {
 
 export default function About() {
 	const handleDownloadCV = () => {
-		const cvUrl = '/Kacper_Margol_Fullstack_CV_EN.pdf';
+		const cvUrl = CV_PATH;
 		window.open(cvUrl, '_blank');
 	};
 
@@ -76,11 +77,11 @@ export default function About() {
 						{/* Profile Image */}
 						<div className="relative rounded-full overflow-hidden border-4 border-primary">
 							<Image
-								src="/Kacpru.jpg"
-								alt="Profile"
+								src="/kacpru-about.webp"
+								alt="Kacper Margol"
 								width={400}
 								height={400}
-								priority
+								loading="lazy"
 								className="rounded-full object-cover transition-transform duration-700 group-hover:scale-110"
 							/>
 

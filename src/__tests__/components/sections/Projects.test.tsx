@@ -37,7 +37,7 @@ describe('Projects Component', () => {
 		).toBeInTheDocument();
 		expect(
 			screen.getByText(
-				'Personolized photographer portfolio with admin panel',
+				'Personalized photographer portfolio with admin panel',
 			),
 		).toBeInTheDocument();
 	});

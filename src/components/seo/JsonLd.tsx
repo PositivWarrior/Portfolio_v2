@@ -1,72 +1,129 @@
-const SITE_URL = 'https://kacpermargol.eu';
+import { faqItems } from '@/data/faq';
+import { projects } from '@/data/projects';
+import {
+	CONTENT_LAST_UPDATED,
+	JOB_TITLE,
+	OG_IMAGE,
+	PERSON_NAME,
+	PERSON_SUMMARY,
+	SITE_DESCRIPTION,
+	SITE_NAME,
+	SITE_TITLE,
+	SITE_URL,
+	SOCIAL_LINKS,
+	absoluteUrl,
+} from '@/lib/site';
 
-const personSchema = {
+const HOME_URL = `${SITE_URL}/`;
+const PERSON_ID = `${HOME_URL}#person`;
+const WEBSITE_ID = `${HOME_URL}#website`;
+const PAGE_ID = `${HOME_URL}#webpage`;
+
+// Skills shown in the About section plus core stack from the projects.
+const KNOWS_ABOUT = [
+	'React',
+	'Next.js',
+	'TypeScript',
+	'JavaScript',
+	'Node.js',
+	'Express',
+	'Tailwind CSS',
+	'Laravel',
+	'WordPress',
+	'PostgreSQL',
+	'Docker',
+	'Git',
+	'Web Development',
+	'SEO',
+];
+
+export const structuredData = {
 	'@context': 'https://schema.org',
-	'@type': 'Person',
-	name: 'Kacper Margol',
-	url: SITE_URL,
-	image: `${SITE_URL}/Profile.jpg`,
-	jobTitle: 'Full-Stack Developer',
-	description:
-		'Junior Full-Stack Developer specializing in React, Next.js, Node.js, and TypeScript.',
-	sameAs: [
-		'https://github.com/PositivWarrior',
-		'https://www.linkedin.com/in/kacper-margol-545493195/',
+	'@graph': [
+		{
+			'@type': 'Person',
+			'@id': PERSON_ID,
+			name: PERSON_NAME,
+			url: HOME_URL,
+			image: absoluteUrl('/profile-hero.webp'),
+			jobTitle: JOB_TITLE,
+			description: PERSON_SUMMARY,
+			sameAs: [SOCIAL_LINKS.github, SOCIAL_LINKS.linkedin],
+			knowsAbout: KNOWS_ABOUT,
+			knowsLanguage: ['pl', 'en', 'no'],
+		},
+		{
+			'@type': 'WebSite',
+			'@id': WEBSITE_ID,
+			name: SITE_NAME,
+			url: HOME_URL,
+			description: SITE_DESCRIPTION,
+			inLanguage: 'en',
+			publisher: { '@id': PERSON_ID },
+		},
+		{
+			'@type': 'ProfilePage',
+			'@id': PAGE_ID,
+			name: SITE_TITLE,
+			url: HOME_URL,
+			description: SITE_DESCRIPTION,
+			inLanguage: 'en',
+			isPartOf: { '@id': WEBSITE_ID },
+			mainEntity: { '@id': PERSON_ID },
+			primaryImageOfPage: {
+				'@type': 'ImageObject',
+				url: absoluteUrl(OG_IMAGE.url),
+				width: OG_IMAGE.width,
+				height: OG_IMAGE.height,
+			},
+			dateModified: CONTENT_LAST_UPDATED,
+			hasPart: {
+				'@type': 'ItemList',
+				name: 'Featured Projects',
+				itemListElement: projects.map((project, index) => ({
+					'@type': 'ListItem',
+					position: index + 1,
+					item: {
+						'@type': 'CreativeWork',
+						name: project.title,
+						description: project.description,
+						url: project.live,
+						image: absoluteUrl(project.image),
+						creator: { '@id': PERSON_ID },
+						keywords: project.tags.join(', '),
+						...(project.github
+							? { sameAs: project.github }
+							: {}),
+					},
+				})),
+			},
+		},
+		{
+			'@type': 'FAQPage',
+			'@id': `${HOME_URL}#faq`,
+			url: HOME_URL,
+			isPartOf: { '@id': WEBSITE_ID },
+			mainEntity: faqItems.map((item) => ({
+				'@type': 'Question',
+				name: item.question,
+				acceptedAnswer: {
+					'@type': 'Answer',
+					text: item.answer,
+				},
+			})),
+		},
 	],
-	knowsAbout: [
-		'React',
-		'Next.js',
-		'Node.js',
-		'TypeScript',
-		'JavaScript',
-		'Web Development',
-	],
 };
 
-const websiteSchema = {
-	'@context': 'https://schema.org',
-	'@type': 'WebSite',
-	name: 'Kacper Margol Portfolio',
-	url: SITE_URL,
-	description:
-		'Portfolio of Kacper Margol — Full-Stack Developer showcasing projects, skills, and contact information.',
-	author: {
-		'@type': 'Person',
-		name: 'Kacper Margol',
-	},
-	inLanguage: 'en',
-};
-
-const webPageSchema = {
-	'@context': 'https://schema.org',
-	'@type': 'WebPage',
-	name: 'Kacper Margol | Full-Stack Developer Portfolio',
-	url: SITE_URL,
-	description:
-		'Junior Full-Stack Developer with expertise in React, Next.js, Node.js, and modern web technologies.',
-	isPartOf: {
-		'@type': 'WebSite',
-		name: 'Kacper Margol Portfolio',
-		url: SITE_URL,
-	},
-	about: {
-		'@type': 'Person',
-		name: 'Kacper Margol',
-	},
-};
+// Escape "<" so the JSON can never close the surrounding <script> tag.
+const serialize = (data: unknown) =>
+	JSON.stringify(data).replace(/</g, '\\u003c');
 
 export default function JsonLd() {
-	const schemas = [personSchema, websiteSchema, webPageSchema];
-
 	return (
-		<>
-			{schemas.map((schema) => (
-				<script
-					key={schema['@type']}
-					type="application/ld+json"
-					dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
-				/>
-			))}
-		</>
+		<script
+			type="application/ld+json"
+			dangerouslySetInnerHTML={{ __html: serialize(structuredData) }}
+		/>
 	);
 }

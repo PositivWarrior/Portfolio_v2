@@ -1,6 +1,6 @@
 'use client';
 
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion } from 'framer-motion';
 import Link from 'next/link';
 import Image from 'next/image';
 import Navigation from '@/components/Navigation';
@@ -10,19 +10,8 @@ import Testimonials from '@/components/sections/Testimonials';
 import Contact from '@/components/sections/Contact';
 import Footer from '@/components/layout/Footer';
 import Typewriter from 'typewriter-effect';
-import { Dancing_Script, Eagle_Lake } from 'next/font/google';
-
-const dancingScript = Dancing_Script({
-	subsets: ['latin'],
-	weight: '700',
-	display: 'swap',
-});
-
-const eagleLake = Eagle_Lake({
-	subsets: ['latin'],
-	weight: '400',
-	display: 'swap',
-});
+import FAQ from '@/components/sections/FAQ';
+import { PERSON_SUMMARY } from '@/lib/site';
 
 const fadeInUp = {
 	initial: {
@@ -165,6 +154,13 @@ export default function Home() {
 											}}
 										/>
 									</motion.div>
+
+									<motion.p
+										variants={fadeInUp}
+										className="text-lg md:text-xl text-foreground/80"
+									>
+										{PERSON_SUMMARY}
+									</motion.p>
 								</div>
 
 								<motion.div
@@ -224,8 +220,8 @@ export default function Home() {
 								<div className="absolute inset-0 rounded-full border-2 border-primary/30 animate-pulse" />
 								<div className="relative w-full h-full rounded-full overflow-hidden border-4 border-primary">
 									<Image
-										src="/Profile.jpg"
-										alt="Kacper Margol"
+										src="/profile-hero.webp"
+										alt="Portrait of Kacper Margol, full-stack developer"
 										fill
 										sizes="(max-width: 768px) 256px, 384px"
 										className="object-cover"
@@ -278,6 +274,7 @@ export default function Home() {
 				<About />
 				<Projects />
 				<Testimonials />
+				<FAQ />
 				<Contact />
 				<Footer />
 			</main>

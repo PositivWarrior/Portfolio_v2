@@ -4,8 +4,15 @@ import '../styles/globals.css';
 import WarmUpService from '@/components/utils/WarmUpService';
 import PrivacySystem from '@/components/privacy/PrivacySystem';
 import JsonLd from '@/components/seo/JsonLd';
+import {
+	OG_IMAGE,
+	PERSON_NAME,
+	SITE_DESCRIPTION,
+	SITE_NAME,
+	SITE_TITLE,
+	SITE_URL,
+} from '@/lib/site';
 
-const SITE_URL = 'https://kacpermargol.eu';
 const googleSiteVerification =
 	process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION;
 
@@ -21,52 +28,32 @@ const inter = Inter({ subsets: ['latin'] });
 export const metadata: Metadata = {
 	metadataBase: new URL(SITE_URL),
 	title: {
-		default: 'Kacper Margol | Full-Stack Developer Portfolio',
-		template: '%s | Kacper Margol',
+		default: SITE_TITLE,
+		template: `%s | ${PERSON_NAME}`,
 	},
-	description:
-		'Portfolio of Kacper Margol — Full-Stack Developer from Poland. React, Next.js, Node.js, TypeScript. View projects, skills, and contact.',
-	keywords: [
-		'Kacper Margol',
-		'full-stack developer',
-		'web developer',
-		'react developer',
-		'next.js developer',
-		'javascript developer',
-		'typescript developer',
-		'portfolio',
-		'Poland developer',
-	],
-	authors: [{ name: 'Kacper Margol', url: SITE_URL }],
-	creator: 'Kacper Margol',
-	publisher: 'Kacper Margol',
+	description: SITE_DESCRIPTION,
+	authors: [{ name: PERSON_NAME, url: SITE_URL }],
+	creator: PERSON_NAME,
+	publisher: PERSON_NAME,
 	alternates: {
 		canonical: '/',
 	},
 	openGraph: {
-		type: 'website',
+		type: 'profile',
 		locale: 'en_US',
-		url: SITE_URL,
-		title: 'Kacper Margol | Full-Stack Developer Portfolio',
-		description:
-			'Portfolio of Kacper Margol — Full-Stack Developer. React, Next.js, Node.js, TypeScript. Projects, skills, and contact.',
-		siteName: 'Kacper Margol Portfolio',
-		images: [
-			{
-				url: '/Profile.jpg',
-				width: 1200,
-				height: 630,
-				alt: 'Kacper Margol — Full-Stack Developer',
-			},
-		],
+		url: '/',
+		title: SITE_TITLE,
+		description: SITE_DESCRIPTION,
+		siteName: SITE_NAME,
+		firstName: 'Kacper',
+		lastName: 'Margol',
+		images: [OG_IMAGE],
 	},
 	twitter: {
 		card: 'summary_large_image',
-		title: 'Kacper Margol | Full-Stack Developer Portfolio',
-		description:
-			'Portfolio of Kacper Margol — Full-Stack Developer. React, Next.js, Node.js, TypeScript.',
-		creator: '@kacpermargol',
-		images: ['/Profile.jpg'],
+		title: SITE_TITLE,
+		description: SITE_DESCRIPTION,
+		images: [OG_IMAGE.url],
 	},
 	robots: {
 		index: true,
@@ -76,6 +63,7 @@ export const metadata: Metadata = {
 			follow: true,
 			'max-image-preview': 'large',
 			'max-snippet': -1,
+			'max-video-preview': -1,
 		},
 	},
 	...(googleSiteVerification

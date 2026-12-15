@@ -8,8 +8,6 @@
 		"start": "next start -p 3000",
 		"export": "next build",
 		"lint": "next lint",
-		"generate-sitemap": "node scripts/sitemap-generator.js",
-		"prebuild": "npm run generate-sitemap",
 		"test": "jest",
 		"test:watch": "jest --watch",
 		"test:coverage": "jest --coverage"

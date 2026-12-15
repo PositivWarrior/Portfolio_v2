@@ -5,16 +5,17 @@ import { FaGithub, FaLinkedin } from 'react-icons/fa';
 import { useState, useRef } from 'react';
 import PrivacyPolicyLink from '@/components/privacy/PrivacyPolicyLink';
 import { privacyContent } from '@/content/privacy';
+import { SOCIAL_LINKS } from '@/lib/site';
 
 const socialLinks = [
 	{
 		icon: FaGithub,
-		href: 'https://github.com/PositivWarrior',
+		href: SOCIAL_LINKS.github,
 		label: 'GitHub',
 	},
 	{
 		icon: FaLinkedin,
-		href: 'https://www.linkedin.com/in/kacper-margol-545493195/',
+		href: SOCIAL_LINKS.linkedin,
 		label: 'LinkedIn',
 	},
 ];
