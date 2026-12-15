@@ -3,6 +3,7 @@ import { projects } from '@/data/projects';
 import {
 	CONTENT_LAST_UPDATED,
 	CV_PATH,
+	OFFER_URL,
 	PERSON_NAME,
 	PERSON_SUMMARY,
 	SITE_URL,
@@ -43,6 +44,7 @@ function buildLlmsTxt(): string {
 		`- [FAQ](${home}#faq): Short answers about who ${PERSON_NAME} is, his technologies and how to contact him`,
 		`- [Contact](${home}#contact): Contact form`,
 		`- [CV (PDF)](${absoluteUrl(CV_PATH)}): Full-stack developer CV in English`,
+		`- [Services for businesses](${OFFER_URL}): Separate offer site with websites, automation and AI voice agents for small businesses (Polish and English)`,
 		'',
 		'## Projects',
 		'',

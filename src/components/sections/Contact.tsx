@@ -5,7 +5,7 @@ import { FaGithub, FaLinkedin } from 'react-icons/fa';
 import { useState, useRef } from 'react';
 import PrivacyPolicyLink from '@/components/privacy/PrivacyPolicyLink';
 import { privacyContent } from '@/content/privacy';
-import { SOCIAL_LINKS } from '@/lib/site';
+import { OFFER_URL, SOCIAL_LINKS } from '@/lib/site';
 
 const socialLinks = [
 	{
@@ -111,6 +111,17 @@ export default function ContactNew() {
 				>
 					Get In Touch
 				</motion.h2>
+
+				<p className="max-w-2xl mx-auto text-center text-foreground/80 mb-8">
+					Need a website, an automation or an AI voice agent for your
+					business?{' '}
+					<a
+						href={OFFER_URL}
+						className="text-primary hover:text-accent underline underline-offset-4 transition-colors"
+					>
+						See my services
+					</a>
+				</p>
 
 				<div className="max-w-2xl mx-auto backdrop-blur-sm rounded-xl p-8 border border-primary/10">
 					<motion.form

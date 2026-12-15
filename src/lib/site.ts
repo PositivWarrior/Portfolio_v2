@@ -24,6 +24,9 @@ export const OG_IMAGE = {
 	alt: 'Kacper Margol, full-stack developer',
 };
 
+// Separate offer site for business clients (websites, automation, AI voice agents).
+export const OFFER_URL = 'https://oferta.kacpermargol.eu/en/';
+
 export const CV_PATH = '/Kacper_Margol_Fullstack_CV_EN.pdf';
 
 export const SOCIAL_LINKS = {

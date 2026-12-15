@@ -16,6 +16,15 @@ describe('Navigation Component', () => {
 		expect(screen.getAllByText('Contact')[0]).toBeInTheDocument();
 	});
 
+	it('links to the services offer site', () => {
+		render(<Navigation />);
+		const links = screen.getAllByRole('link', { name: 'Services' });
+		expect(links[0]).toHaveAttribute(
+			'href',
+			'https://oferta.kacpermargol.eu/en/',
+		);
+	});
+
 	it('opens mobile menu when button is clicked', () => {
 		render(<Navigation />);
 

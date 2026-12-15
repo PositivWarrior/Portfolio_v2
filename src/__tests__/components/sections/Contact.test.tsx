@@ -265,4 +265,11 @@ describe('Contact Component', () => {
 			).toBeInTheDocument();
 		});
 	});
+
+	it('links to the services offer site for business enquiries', () => {
+		renderContact();
+		expect(
+			screen.getByRole('link', { name: /see my services/i }),
+		).toHaveAttribute('href', 'https://oferta.kacpermargol.eu/en/');
+	});
 });

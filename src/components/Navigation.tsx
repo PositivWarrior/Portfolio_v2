@@ -3,6 +3,7 @@
 import { motion } from 'framer-motion';
 import Link from 'next/link';
 import { useState, useEffect } from 'react';
+import { OFFER_URL } from '@/lib/site';
 
 const navItems = [
 	{ href: '#about', label: 'About' },
@@ -10,6 +11,7 @@ const navItems = [
 	{ href: '#testimonials', label: 'Testimonials' },
 	{ href: '#faq', label: 'FAQ' },
 	{ href: '#contact', label: 'Contact' },
+	{ href: OFFER_URL, label: 'Services' },
 ];
 
 export default function Navigation() {
