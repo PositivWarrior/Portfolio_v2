@@ -34,6 +34,18 @@ describe('JSON-LD structured data', () => {
 		});
 	});
 
+	it('presents the person as an AI automation and full-stack developer', () => {
+		const person = findNode('Person') as unknown as {
+			jobTitle: string;
+			knowsAbout: string[];
+		};
+
+		expect(person.jobTitle).toBe('AI Automation & Full-Stack Developer');
+		expect(person.knowsAbout).toEqual(
+			expect.arrayContaining(['AI Automation', 'n8n', 'AI Voice Agents']),
+		);
+	});
+
 	it('links only to profiles that are linked on the site', () => {
 		expect(findNode('Person')?.sameAs).toEqual([
 			'https://github.com/PositivWarrior',

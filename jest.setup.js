@@ -53,6 +53,7 @@ jest.mock('framer-motion', () => {
 	return {
 		motion: {
 			div: createMockComponent('div'),
+			article: createMockComponent('article'),
 			span: createMockComponent('span'),
 			h1: createMockComponent('h1'),
 			h2: createMockComponent('h2'),

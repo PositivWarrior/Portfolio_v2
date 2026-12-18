@@ -5,6 +5,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import Navigation from '@/components/Navigation';
 import About from '@/components/sections/About';
+import CaseStudies from '@/components/sections/CaseStudies';
 import Projects from '@/components/sections/Projects';
 import Testimonials from '@/components/sections/Testimonials';
 import Contact from '@/components/sections/Contact';
@@ -138,14 +139,12 @@ export default function Home() {
 										<Typewriter
 											options={{
 												strings: [
-													'Turning Problems into Solutions',
-													'Where Code Meets Design',
+													'AI Automations That Run in Production',
+													'Voice Agents Connected to Your CRM',
+													'n8n Workflows with Language Models',
 													'React & Next.js Developer',
-													'Crafting Clean Code',
-													'Building Interactive Experiences',
-													'Driven by Curiosity and Code',
-													'Transforming Ideas into Reality',
-													'Your Friendly Debugging Expert',
+													'Tested Before It Goes Live',
+													'Turning Problems into Solutions',
 												],
 												autoStart: true,
 												loop: true,
@@ -168,11 +167,11 @@ export default function Home() {
 									className="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start items-center pt-6"
 								>
 									<Link
-										href="#projects"
+										href="#client-work"
 										onClick={(e) => {
 											e.preventDefault();
 											document
-												.querySelector('#projects')
+												.querySelector('#client-work')
 												?.scrollIntoView({
 													behavior: 'smooth',
 												});
@@ -221,7 +220,7 @@ export default function Home() {
 								<div className="relative w-full h-full rounded-full overflow-hidden border-4 border-primary">
 									<Image
 										src="/profile-hero.webp"
-										alt="Portrait of Kacper Margol, full-stack developer"
+										alt="Portrait of Kacper Margol, AI automation and full-stack developer"
 										fill
 										sizes="(max-width: 768px) 256px, 384px"
 										className="object-cover"
@@ -272,6 +271,7 @@ export default function Home() {
 
 				{/* Other Sections */}
 				<About />
+				<CaseStudies />
 				<Projects />
 				<Testimonials />
 				<FAQ />

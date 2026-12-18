@@ -5,30 +5,24 @@ import Image from 'next/image';
 import {
 	FaReact,
 	FaNodeJs,
-	FaGitAlt,
 	FaDownload,
-	FaLaravel,
-	FaDocker,
 	FaDatabase,
+	FaRobot,
+	FaMicrophoneAlt,
+	FaWordpress,
 } from 'react-icons/fa';
-import {
-	SiTypescript,
-	SiTailwindcss,
-	SiNextdotjs,
-	SiSupabase,
-	SiFirebase,
-} from 'react-icons/si';
+import { SiTypescript, SiNextdotjs, SiN8N } from 'react-icons/si';
 import { CV_PATH } from '@/lib/site';
 
 const skills = [
+	{ icon: SiN8N, name: 'n8n' },
+	{ icon: FaRobot, name: 'LLMs & RAG' },
+	{ icon: FaMicrophoneAlt, name: 'Voice Agents' },
 	{ icon: FaReact, name: 'React' },
 	{ icon: SiNextdotjs, name: 'Next.js' },
 	{ icon: SiTypescript, name: 'TypeScript' },
 	{ icon: FaNodeJs, name: 'Node.js' },
-	{ icon: SiTailwindcss, name: 'Tailwind' },
-	{ icon: FaGitAlt, name: 'Git' },
-	{ icon: FaLaravel, name: 'Laravel' },
-	{ icon: FaDocker, name: 'Docker' },
+	{ icon: FaWordpress, name: 'WordPress' },
 	{ icon: FaDatabase, name: 'Databases' },
 ];
 
@@ -131,10 +125,25 @@ export default function About() {
 							transition={{ delay: 0.2 }}
 							className="text-lg text-foreground/80"
 						>
-							I'm a passionate Full-Stack Developer with expertise
-							in modern web technologies. I love creating
-							beautiful, responsive, and user-friendly
-							applications that solve real-world problems.
+							I build AI automations and the software around
+							them. In agency work for clients I have maintained
+							25+ production n8n workflows with language models
+							and built voice agents that call leads and write
+							the outcome to the CRM. I care about what decides
+							whether a solution still works after launch: tests,
+							monitoring and a way back.
+						</motion.p>
+
+						<motion.p
+							initial={{ opacity: 0, y: 20 }}
+							whileInView={{ opacity: 1, y: 0 }}
+							viewport={{ once: true }}
+							transition={{ delay: 0.3 }}
+							className="text-lg text-foreground/80"
+						>
+							My background is full-stack JavaScript and
+							TypeScript. Before IT I spent eight years in
+							Norway, so I work in Polish, English and Norwegian.
 						</motion.p>
 
 						{/* Skills Grid */}

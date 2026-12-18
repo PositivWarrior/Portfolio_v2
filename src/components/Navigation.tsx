@@ -7,6 +7,7 @@ import { OFFER_URL } from '@/lib/site';
 
 const navItems = [
 	{ href: '#about', label: 'About' },
+	{ href: '#client-work', label: 'Client Work' },
 	{ href: '#projects', label: 'Projects' },
 	{ href: '#testimonials', label: 'Testimonials' },
 	{ href: '#faq', label: 'FAQ' },

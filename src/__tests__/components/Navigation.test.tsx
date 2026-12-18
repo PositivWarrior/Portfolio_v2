@@ -11,6 +11,7 @@ describe('Navigation Component', () => {
 	it('renders all navigation items', () => {
 		render(<Navigation />);
 		expect(screen.getAllByText('About')[0]).toBeInTheDocument();
+		expect(screen.getAllByText('Client Work')[0]).toBeInTheDocument();
 		expect(screen.getAllByText('Projects')[0]).toBeInTheDocument();
 		expect(screen.getAllByText('Testimonials')[0]).toBeInTheDocument();
 		expect(screen.getAllByText('Contact')[0]).toBeInTheDocument();

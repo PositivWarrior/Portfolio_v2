@@ -21,6 +21,11 @@ const PAGE_ID = `${HOME_URL}#webpage`;
 
 // Skills shown in the About section plus core stack from the projects.
 const KNOWS_ABOUT = [
+	'AI Automation',
+	'n8n',
+	'Large Language Models',
+	'Retrieval-Augmented Generation',
+	'AI Voice Agents',
 	'React',
 	'Next.js',
 	'TypeScript',
@@ -28,11 +33,8 @@ const KNOWS_ABOUT = [
 	'Node.js',
 	'Express',
 	'Tailwind CSS',
-	'Laravel',
 	'WordPress',
 	'PostgreSQL',
-	'Docker',
-	'Git',
 	'Web Development',
 	'SEO',
 ];

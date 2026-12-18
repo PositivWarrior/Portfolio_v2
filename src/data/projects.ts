@@ -5,9 +5,37 @@ export interface Project {
 	live: string;
 	github?: string;
 	tags: string[];
+	/** Short proof points; a project that has them gets the wide featured card. */
+	highlights?: string[];
+	/** Shown next to the live link when the demo is not open to everyone. */
+	liveNote?: string;
 }
 
 export const projects: Project[] = [
+	{
+		title: 'Recruitment Agent',
+		description:
+			'An AI agent that answers recruiters’ questions about Kacper’s experience using approved CV materials only. It cites the section behind every answer and says plainly when something is not covered. One guarded pipeline serves the web chat, a REST API, MCP and A2A.',
+		image: '/projects/recruitment-agent.webp',
+		github: 'https://github.com/PositivWarrior/mkm-recruitment-agent',
+		live: 'https://agent.kacpermargol.eu',
+		liveNote: 'Access code on request',
+		highlights: [
+			'44 control questions run against the real model: facts, “I don’t know”, privacy, prompt injection and off-topic',
+			'60 automated tests for access tokens, rate limits, the cost budget and the output guard',
+			'Worst-case cost is reserved before every model call, so parallel requests cannot overshoot the budget',
+		],
+		tags: [
+			'Next.js 16',
+			'TypeScript',
+			'Anthropic API',
+			'MCP',
+			'A2A',
+			'Supabase Postgres',
+			'Vitest',
+			'Vercel',
+		],
+	},
 	{
 		title: 'Ameri Design',
 		description:
@@ -113,7 +141,7 @@ export const projects: Project[] = [
 	{
 		title: 'CV Mentor',
 		description:
-			'AI-powered resume builder to create professional resumes quickly and easily.',
+			'AI resume builder: it turns short notes into CV sections, offers ATS-friendly templates and exports the result to PDF.',
 		image: '/projects/cv-mentor.webp',
 		github: 'https://github.com/PositivWarrior/cv_mentor',
 		live: 'https://cv-mentor.vercel.app/',
@@ -134,7 +162,8 @@ export const projects: Project[] = [
 	},
 	{
 		title: 'FotoDS',
-		description: 'Personalized photographer portfolio with admin panel',
+		description:
+			'Photographer’s portfolio with an admin panel, so the owner manages the gallery without touching code.',
 		image: '/projects/fotods.webp',
 		github: 'https://github.com/PositivWarrior/dsphoto',
 		live: 'https://fotods.no/',

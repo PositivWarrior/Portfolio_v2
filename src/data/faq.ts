@@ -1,5 +1,5 @@
 // Visible FAQ content, also emitted as FAQPage structured data.
-// Answers are based only on facts shown on this site (projects, skills, CV).
+// Answers are based only on facts shown on this site (client work, projects, skills, CV).
 
 export interface FaqItem {
 	question: string;
@@ -9,15 +9,19 @@ export interface FaqItem {
 export const faqItems: FaqItem[] = [
 	{
 		question: 'Who is Kacper Margol?',
-		answer: 'Kacper Margol is a full-stack developer who builds websites and web applications with React, Next.js, TypeScript and Node.js. His portfolio includes company websites for a custom furniture and stone studio, a cake studio, a paint roller manufacturer and a transport company, as well as web apps such as an invoicing tool and an AI resume builder.',
+		answer: 'Kacper Margol is an AI automation and full-stack developer. He builds n8n workflows with language models, AI voice agents connected to CRMs, and web applications in React, Next.js and Node.js. His portfolio shows anonymised client work with measured results, a live recruitment agent and company websites built for clients in Poland and Norway.',
+	},
+	{
+		question: 'Does Kacper Margol build AI automations and voice agents?',
+		answer: 'Yes. In agency work he has maintained more than 25 production n8n workflows with language models and built voice agents that call new leads and save the outcome in a CRM. He tests agents on simulated conversations before launch and reruns the tests after every prompt change. Client names stay confidential.',
 	},
 	{
 		question: 'What technologies does Kacper Margol work with?',
-		answer: 'Kacper works mainly with React, Next.js, TypeScript and Node.js, styled with Tailwind CSS. His projects also use Express, PostgreSQL with Prisma or Drizzle, MongoDB, Firebase, Docker and Git, as well as Laravel and WordPress with a custom PHP theme and plugin. Kakefiesta and Pann-Malg are built with TanStack Start and run on Cloudflare.',
+		answer: 'For automation Kacper works with n8n and Zapier, the OpenAI and Anthropic APIs, retrieval with the Qdrant vector database and ElevenLabs voice agents. For applications he uses React, Next.js, TypeScript and Node.js with PostgreSQL, and WordPress with custom PHP themes and plugins. Kakefiesta and Pann-Malg are built with TanStack Start and run on Cloudflare.',
 	},
 	{
 		question: 'What kind of projects has Kacper Margol built?',
-		answer: 'He builds business websites and full-stack web applications. Examples include company sites for Kakefiesta, Pann-Malg and Komfort Premium, a WordPress site for Ameri Design, the Invoiceo invoicing app with PDF generation, the CV Mentor AI resume builder and FotoDS, a photographer portfolio with an admin panel. Every project is listed with links on this page.',
+		answer: 'He builds AI automations, voice agents, business websites and web applications. Examples include a voice agent that calls new leads, a workflow that turns YouTube videos into blog articles, a recruitment agent with a REST API and MCP, company sites for Kakefiesta, Pann-Malg and Ameri Design, and the Invoiceo invoicing app. Every project is described on this page.',
 	},
 	{
 		question: 'Does Kacper Margol work on SEO?',

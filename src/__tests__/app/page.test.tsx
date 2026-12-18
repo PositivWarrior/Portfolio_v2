@@ -21,6 +21,9 @@ jest.mock('@/components/Navigation', () => () => (
 jest.mock('@/components/sections/About', () => () => (
 	<div data-testid="about">About Section Mock</div>
 ));
+jest.mock('@/components/sections/CaseStudies', () => () => (
+	<div data-testid="case-studies">Case Studies Section Mock</div>
+));
 jest.mock('@/components/sections/Projects', () => () => (
 	<div data-testid="projects">Projects Section Mock</div>
 ));
@@ -41,6 +44,7 @@ describe('Home Page', () => {
 		// Check for mocked components
 		expect(screen.getByTestId('navigation')).toBeInTheDocument();
 		expect(screen.getByTestId('about')).toBeInTheDocument();
+		expect(screen.getByTestId('case-studies')).toBeInTheDocument();
 		expect(screen.getByTestId('projects')).toBeInTheDocument();
 		expect(screen.getByTestId('testimonials')).toBeInTheDocument();
 		expect(screen.getByTestId('contact')).toBeInTheDocument();
@@ -54,5 +58,16 @@ describe('Home Page', () => {
 		expect(screen.getByText('Kacper Margol')).toBeInTheDocument();
 		expect(screen.getByText('View My Work')).toBeInTheDocument();
 		expect(screen.getByText('Typewriter Mock')).toBeInTheDocument();
+	});
+
+	it('shows client work before personal projects', () => {
+		render(<Home />);
+
+		const caseStudies = screen.getByTestId('case-studies');
+		const projects = screen.getByTestId('projects');
+		expect(
+			caseStudies.compareDocumentPosition(projects) &
+				Node.DOCUMENT_POSITION_FOLLOWING,
+		).toBeTruthy();
 	});
 });
