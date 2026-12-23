@@ -5,6 +5,7 @@
 	"scripts": {
 		"dev": "next dev",
 		"build": "next build",
+		"postbuild": "node -e \"require('fs').copyFileSync('out/sitemap.xml', 'out/sitemap2.xml')\"",
 		"start": "next start -p 3000",
 		"export": "next build",
 		"lint": "next lint",
