@@ -34,6 +34,13 @@ describe('JSON-LD structured data', () => {
 		});
 	});
 
+	it('gives the profile page a full ISO 8601 date with a timezone', () => {
+		// Search Console rejects a bare date (YYYY-MM-DD) on ProfilePage.
+		expect(findNode('ProfilePage')?.dateModified).toMatch(
+			/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(\.\d+)?(Z|[+-]\d{2}:\d{2})$/,
+		);
+	});
+
 	it('presents the person as an AI automation and full-stack developer', () => {
 		const person = findNode('Person') as unknown as {
 			jobTitle: string;

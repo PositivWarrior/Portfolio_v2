@@ -78,7 +78,8 @@ export const structuredData = {
 				width: OG_IMAGE.width,
 				height: OG_IMAGE.height,
 			},
-			dateModified: CONTENT_LAST_UPDATED,
+			// Google requires a time and timezone here, not just a date.
+			dateModified: new Date(CONTENT_LAST_UPDATED).toISOString(),
 			hasPart: {
 				'@type': 'ItemList',
 				name: 'Featured Projects',
